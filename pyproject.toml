@@ -1,0 +1,36 @@
+[project]
+name = "agui-client"
+version = "0.1.0"
+description = "Reflex-agentkit evaluation client for the genai-tk AG-UI gateway"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "reflex-agentkit",
+    "pydantic>=2.11.2,<3",
+    "httpx>=0.28,<1",
+    "loguru>=0.7,<1",
+]
+
+[tool.uv.sources]
+reflex-agentkit = { git = "https://github.com/ecrespo/reflex-agentkit", rev = "99abd2db23928ef29b55b4c505daa611ad36528a" }
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=1", "ruff>=0.11", "ty"]
+demo = ["fastapi>=0.115", "uvicorn>=0.34"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = [".web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ty.src]
+include = ["agui_client", "tests", "rxconfig.py"]
+exclude = [".web", ".venv"]
